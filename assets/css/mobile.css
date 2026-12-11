@@ -1,0 +1,298 @@
+/* =========================================================
+   AYGEN 2026 GENEL SUNUM — Mobil / dar ekran düzeni
+   html.m sınıfı deck.js tarafından ≤900px genişlik veya yatay telefon ekranında eklenir.
+   Sabit 1600×900 tuval yerine dikey kaydırılabilir akış kullanılır.
+   ========================================================= */
+html.m .frame{left:0;top:0;width:100%;height:100%;transform:none;padding:74px 16px 96px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+html.m .slide{transform:translate3d(6%,0,0)}
+html.m .slide.is-active{transform:none}
+html.m .slide.is-before{transform:translate3d(-6%,0,0)}
+html.m [data-r]{transform:translateY(16px)}
+html.m .slide.is-active [data-r]{transform:none}
+
+/* kabuk */
+html.m .topbar{height:60px;padding:0 10px;grid-template-columns:auto 1fr auto;gap:8px;background:linear-gradient(180deg,rgba(255,255,255,.97) 70%,rgba(255,255,255,0))}
+html.m .mini-brand{width:80px;height:30px}
+html.m .top-status{justify-self:center;gap:8px;height:32px;padding:0 10px}
+html.m .top-section{display:none}
+html.m .top-progress{width:24vw;max-width:150px}
+html.m .top-btn{width:34px;height:34px}
+html.m .top-actions{gap:6px}
+html.m .controls{left:10px;right:10px;bottom:12px;transform:none;justify-content:space-between;gap:0}
+html.m .controls button{width:46px;height:46px}
+html.m .hint-keys,html.m .cursor-aura{display:none}
+html.m .curtain-title strong{font-size:34px}
+html.m .curtain-title span{font-size:11px}
+html.m .overview{padding:72px 14px 40px}
+html.m .ov-head h3{font-size:24px}
+html.m .ov-grid{grid-template-columns:1fr;gap:12px}
+html.m .lb-btn{width:42px;height:42px}
+html.m .lb-close{top:12px;right:12px}html.m .lb-prev{left:6px}html.m .lb-next{right:6px}
+
+/* tipografi */
+html.m .title{font-size:31px;line-height:1.08}
+html.m .title.sm,html.m .hfs-grid .title{font-size:29px}
+html.m .lead{font-size:14.5px;margin-top:12px;max-width:none}
+html.m .kicker{font-size:10px;letter-spacing:.18em;margin-bottom:10px}
+html.m .head-row{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:18px!important}
+html.m .side-note{font-size:13px;max-width:none}
+html.m .btn{height:48px;font-size:15px;padding:0 20px}
+html.m .chip{height:30px;font-size:12px;white-space:normal}
+
+/* ızgaralar → tek sütun */
+html.m .about-grid,html.m .prof-grid,html.m .hfs-grid,html.m .sec-grid,html.m .svc-stage,html.m .comp-grid,html.m .tail-grid,html.m .dr-grid,html.m .bi-grid,html.m .fin-grid,html.m .ai-grid,html.m .ocr-grid,html.m .trust-grid,html.m .num-grid,html.m .yys,html.m .dr-foot,html.m .pipe{grid-template-columns:1fr!important;gap:14px;height:auto}
+html.m .about-pillars,html.m .cons-grid,html.m .rpa-grid,html.m .auto-grid,html.m .facts{grid-template-columns:1fr;gap:10px}
+html.m .frame [class*="-grid"]>*,html.m .svc-stage>*,html.m .pipe>*{min-width:0}
+
+/* 01 kapak */
+html.m .s-cover .slide-bg{-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.55) 30%,transparent 62%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.55) 30%,transparent 62%);opacity:.35}
+html.m .cover-main{position:static;width:auto}
+html.m .cover-logo{width:170px;margin-bottom:16px}
+html.m .cover-title{font-size:36px}
+html.m .cover-copy{font-size:14.5px;margin-top:14px}
+html.m .cover-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+html.m .cover-kpis article{min-width:0;padding:12px 14px}
+html.m .cover-kpis strong{font-size:24px}
+html.m .cover-cta{margin-top:20px}
+html.m .cover-org{position:static;width:auto;margin-top:22px;padding:14px}
+html.m .org-list li{font-size:11px;padding:10px 12px}
+html.m .cover-foot{position:static;flex-direction:column;gap:6px;margin-top:22px;font-size:9.5px;letter-spacing:.16em}
+html.m .cover-foot span:last-child{text-align:left}
+
+/* gündem */
+html.m .agenda-grid{grid-template-columns:1fr 1fr;gap:10px;margin-top:0}
+html.m .agenda-card{min-height:0!important;padding:16px 14px;border-radius:18px}
+html.m .agenda-card:last-child{grid-column:1/-1}
+html.m .agenda-card .no{font-size:42px}
+html.m .agenda-card .badge-ic{right:12px;top:12px;width:36px;height:36px;border-radius:11px}
+html.m .agenda-card .badge-ic .ic{font-size:17px}
+html.m .agenda-card h3{margin-top:10px;font-size:18px}
+html.m .agenda-card p{font-size:12px}
+html.m .agenda-card .go{margin-top:10px;font-size:12px}
+html.m .tag3d{position:static;display:inline-block;margin-top:6px;align-self:flex-start;font-size:9.5px}
+html.m .agenda-card.hl::after{width:180px;height:180px}
+
+/* hakkımızda */
+html.m .pillar{min-height:0;padding:14px 16px;display:grid;grid-template-columns:46px 1fr;column-gap:14px}
+html.m .pillar .badge-ic{grid-row:span 2;margin:0}
+html.m .pillar h3{font-size:16.5px}
+html.m .pillar p{margin-top:4px;font-size:13px}
+html.m .about-photos{height:auto;margin:6px 0 0;display:grid;grid-template-columns:1.15fr 1fr;gap:10px}
+html.m .about-photos figure{position:relative;inset:auto!important;width:auto!important;height:190px!important;border-width:4px;border-radius:16px}
+html.m .about-photos .stamp{width:86px;height:86px;right:4px;top:-30px}
+html.m .about-photos .stamp strong{font-size:22px}
+html.m .about-photos .stamp span{font-size:7px}
+
+/* tarihçe */
+html.m .tl-wrap{margin-top:8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+html.m .tl-track{width:780px;height:140px}
+html.m .tl-node .yr{font-size:19px}
+html.m .tl-node .nm{font-size:11px;max-width:96px}
+html.m .tl-detail{grid-template-columns:1fr!important;gap:8px;margin-top:10px!important;padding:18px;min-height:0!important}
+html.m .tl-big{font-size:52px!important}
+html.m .tl-detail h3{font-size:21px}
+html.m .tl-detail p{font-size:14px}
+html.m .tl-detail .tl-ic{display:none}
+html.m .tl-play{font-size:11px}
+
+/* rakamlar */
+html.m .num-hero{height:140px!important;border-radius:18px}
+html.m .num-grid{margin-top:12px}
+html.m .num-panel{padding:16px}
+html.m .num-panel header strong{font-size:15px}
+html.m .num-row{grid-template-columns:62px 1fr 96px;gap:10px;margin-top:10px}
+html.m .num-row span{font-size:10.5px}
+html.m .num-row strong{font-size:21px}
+html.m .num-total{padding:18px}
+html.m .num-total strong{font-size:36px}
+
+/* profil */
+html.m .chart-card{height:320px;padding:16px 16px 12px}
+html.m .chart-card header strong{font-size:56px}
+html.m .chart{gap:8px;padding-top:24px}
+html.m .chart .col b{font-size:11px;top:-22px}
+html.m .chart-x{gap:8px;font-size:10.5px}
+html.m .staff{grid-template-columns:70px 1fr;padding:12px 14px}
+html.m .staff strong{font-size:30px}
+html.m .staff span{font-size:14px}
+
+/* he for she */
+html.m .hfs-logo{width:80px;margin-bottom:14px}
+html.m .hfs-quote{margin-top:18px;padding:16px 18px;font-size:19px}
+html.m .donut-wrap{margin:0 auto}
+html.m .donut-legend.f{left:0;top:20px}
+html.m .donut-legend.m{right:0;bottom:20px}
+
+/* sektörler */
+html.m .orbit{margin:0 auto}
+html.m .sec-count{margin-top:18px;gap:10px}
+html.m .sec-count article{padding:14px 16px;flex:1}
+html.m .sec-count strong{font-size:34px}
+
+/* referanslar */
+html.m .ref-tabs{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+html.m .ref-tab{height:38px;padding:0 12px;font-size:12.5px;flex:none}
+html.m .ref-stage{height:auto;margin-top:14px}
+html.m .ref-pane{position:static;display:none;padding:0!important}
+html.m .ref-pane.on{display:grid}
+html.m .ref-pane.cols-5,html.m .ref-pane.cols-4,html.m .ref-pane.cols-2{grid-template-columns:repeat(2,1fr);gap:10px}
+html.m .ref-card,html.m .ref-pane.cols-2 .ref-card{height:96px;padding:10px 10px 8px}
+html.m .ref-card .lg img,html.m .ref-pane.cols-2 .ref-card .lg img{max-height:38px}
+html.m .ref-card span{font-size:10px}
+
+/* hizmetler */
+html.m .svc-globe{order:-1;height:auto;padding:14px 0 8px}
+html.m .svc-globe img{width:180px}
+html.m .svc-globe::before{width:220px;height:220px}
+html.m .svc-globe::after{width:230px;height:230px}
+html.m .svc-lead{position:static;transform:none;width:auto;margin-top:12px;font-size:12.5px}
+html.m .svc-col{gap:10px}
+html.m .svc-card{min-height:0;padding:14px}
+html.m .svc-card::after{display:none}
+
+/* yetkinlik */
+html.m .comp-quote{padding:20px}
+html.m .comp-quote p.q{font-size:19px}
+html.m .comp-quote p.s{font-size:13px}
+html.m .comp-row{grid-template-columns:40px 1fr;padding:14px 16px}
+html.m .comp-row b{font-size:22px}
+html.m .comp-row h3{font-size:15.5px}
+html.m .flow{padding:16px 6px 12px;margin-top:14px}
+html.m .flow-line{top:36px}
+html.m .flow-step .dot{width:40px;height:40px;font-size:12px}
+html.m .flow-step .dot .ic{font-size:17px}
+html.m .flow-step span{font-size:10.5px;line-height:1.25}
+
+/* size özel */
+html.m .appr-row{padding:14px;grid-template-columns:44px 1fr 28px;gap:12px}
+html.m .appr-row .n{width:40px;height:40px}
+html.m .appr-row h3{font-size:15px}
+html.m .ops-card{padding:16px}
+html.m .ops-track{gap:4px;margin-top:16px}
+html.m .ops-track::before{top:28px}
+html.m .ops-step .box{width:56px;height:56px;border-radius:16px;font-size:24px}
+html.m .ops-step .box .ic{font-size:24px}
+html.m .ops-step span{font-size:10.5px}
+html.m .ops-token{top:10px;width:28px;height:28px;font-size:14px}
+html.m .scope p{font-size:13.5px}
+html.m .mission{font-size:13.5px}
+
+/* danışmanlık & YYS */
+html.m .cons-card{min-height:0;padding:18px}
+html.m .cons-card h3{margin-top:14px;font-size:19px}
+html.m .cons-card p{font-size:13.5px}
+html.m .cons-card .bgno{font-size:70px}
+html.m .yys{padding:18px;margin-top:14px}
+html.m .yys-logos{grid-template-columns:repeat(2,1fr);gap:16px 10px}
+html.m .yys-badge .circle{width:104px;height:104px}
+html.m .yys-badge .circle img{max-width:74px;max-height:40px}
+
+/* BT */
+html.m .it-stage{display:flex;flex-direction:column;gap:10px;height:auto!important;margin-top:4px!important}
+html.m .it-svg{display:none}
+html.m .it-hub{position:relative;left:auto;top:auto;margin:14px auto 22px;width:120px;height:120px}
+html.m .it-hub .ic{font-size:36px}
+html.m .it-node{position:static!important;width:auto;padding:14px 16px}
+
+/* DR */
+html.m .dr-diagram{width:912px;height:420px;margin:0 auto}
+html.m .dr-sol{padding:14px}
+html.m .dr-foot{padding:16px}
+html.m .dr-foot p{font-size:13px}
+html.m .partners{flex-wrap:wrap;gap:12px}
+html.m .partners img{height:26px}
+
+/* BI */
+html.m .pipe-step{min-height:0;padding:16px}
+html.m .pipe-arrow{height:26px;transform:rotate(90deg)}
+html.m .facts{margin-top:10px}
+html.m .devices{width:560px;margin:0 auto}
+
+/* modüler */
+html.m .mod-stage{height:auto!important;display:flex;flex-direction:column;gap:10px}
+html.m .mod-svg{display:none}
+html.m .mod-core{position:relative!important;left:auto!important;top:auto!important;margin:0 auto 4px!important;width:150px!important;height:150px!important}
+html.m .mod-core img{width:100px!important}
+html.m .mod-core::after{bottom:-2px;font-size:10px}
+html.m .mod-card{position:static!important;width:auto!important;padding:14px 16px}
+
+/* finans */
+html.m .fin-bi,html.m .fin-auto{padding:16px}
+html.m .mini-donut{flex-wrap:wrap}
+html.m .robot-run{font-size:12px}
+
+/* yapay zeka */
+html.m .ai-intro{padding:18px}
+html.m .ai-orb{margin:0 auto}
+html.m .ai-cap{padding:14px}
+html.m .ai-cap.on{transform:none}
+
+/* RPA */
+html.m .rpa-card{min-height:0;padding:20px}
+html.m .rpa-card .num-big{font-size:90px}
+html.m .rpa-card h3{font-size:20px}
+html.m .rpa-card p{font-size:13.5px}
+html.m .berk{flex-direction:column;text-align:center;gap:10px}
+
+/* OCR */
+html.m .ocr-demo{width:600px;margin:0 auto}
+html.m .ocr-step{grid-template-columns:44px 1fr;padding:14px}
+html.m .ocr-step b{font-size:22px}
+html.m .ocr-step.on{transform:none}
+
+/* lokasyonlar (3D) — panel alt sayfa olur */
+html.m .s-loc .frame,html.m .s-map .frame{overflow:visible;padding:0}
+html.m .loc-panel,html.m .map-panel{left:8px!important;right:8px;top:auto!important;bottom:66px;width:auto!important;max-height:44vh;overflow-y:auto;padding:12px 14px 14px;border-radius:18px;transition:max-height .35s var(--ease)}
+html.m .loc-panel.collapsed,html.m .map-panel.collapsed{max-height:58px;overflow:hidden}
+html.m .loc-head{cursor:pointer;margin-bottom:8px}
+html.m .loc-head::after{content:"▾";margin-left:8px;color:var(--blue);font-size:14px}
+html.m .loc-panel.collapsed .loc-head::after{content:"▴"}
+html.m .loc-panel h2{font-size:24px}
+html.m .map-panel h2{font-size:26px}
+html.m .loc-panel>p,html.m .map-panel>p{font-size:13px}
+html.m .loc-facts{gap:6px}
+html.m .loc-fact strong{font-size:16px}
+html.m .loc-photos button{height:56px}
+html.m .counter-3d{top:104px;right:8px;min-width:0;padding:8px 12px}
+html.m .counter-3d strong{font-size:24px}
+html.m .counter-3d strong span{font-size:12px}
+html.m .counter-3d small{font-size:9px}
+html.m .loc-tools{right:8px;bottom:auto;top:176px}
+html.m .tool-btn{height:34px;font-size:11.5px}
+html.m .drag-hint{display:none}
+html.m .loc-rail{top:62px;bottom:auto;left:8px;right:8px;transform:none;max-width:none;overflow-x:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch}
+html.m .loc-rail button{flex:none}
+html.m .lbl .card strong{font-size:12px}
+html.m .lbl .card small{font-size:9.5px}
+html.m .lbl .card{padding:6px 9px}
+
+/* güvence */
+html.m .ethics{padding:18px}
+html.m .ethics h3{font-size:20px}
+html.m .ethics p{font-size:14px}
+html.m .ethics .docs{gap:10px}
+html.m .ethics .docs .d1 img{width:52vw;max-width:300px}
+html.m .ethics .docs .d2 img{width:30vw;max-width:170px}
+html.m .iso-row{grid-template-columns:repeat(3,1fr);gap:8px}
+html.m .iso{padding:12px 6px;gap:8px}
+html.m .seal{width:78px;height:78px}
+html.m .seal::before{inset:5px}html.m .seal::after{inset:10px}
+html.m .seal strong{font-size:16px}
+html.m .seal small{font-size:7.5px;letter-spacing:.12em}
+html.m .seal em{font-size:8.5px}
+html.m .iso h3{font-size:10.5px;letter-spacing:0}
+html.m .iso .view{height:28px;padding:0 8px;font-size:10px}
+html.m .trust-band{flex-direction:column;align-items:flex-start;padding:16px;gap:10px}
+
+/* kapanış */
+html.m .close-wrap{padding-top:30px}
+html.m .close-title{font-size:48px}
+html.m .close-sub{font-size:14.5px}
+html.m .close-card{flex-direction:column;gap:14px;padding:18px 20px;margin-top:24px;width:100%}
+html.m .close-card img.logo{height:48px}
+html.m .close-card .sep{width:60px;height:1px}
+html.m .close-card .contact{text-align:center;justify-items:center}
+html.m .close-card .contact a,html.m .close-card .contact span{font-size:15px}
+html.m .close-brands{flex-wrap:wrap;justify-content:center;gap:16px;margin-top:20px}
+html.m .close-brands img{height:34px}
+html.m .close-brands .soc{margin-left:0}

@@ -11,10 +11,23 @@ window.TL_ICONS={"globe": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cur = 0, busy = false, timers = [];
 
-  /* ---------- scale ---------- */
+  /* ---------- scale + mobil mod ---------- */
+  const mobileMq = window.matchMedia('(max-width: 900px), (max-height: 500px) and (orientation: landscape)');
+  const WIDGETS = [['.orbit', 660], ['.donut-wrap', 500], ['.ai-orb', 480], ['.dr-diagram', 912], ['.ocr-demo', 600], ['.devices', 560]];
+  function fitWidgets(scope) {
+    const m = root.classList.contains('m');
+    WIDGETS.forEach(([sel, w]) => $$(sel, scope || document).forEach(el => {
+      if (!m) { el.style.zoom = ''; return; }
+      const frame = el.closest('.frame');
+      const avail = (frame ? frame.clientWidth : window.innerWidth) - 34;
+      el.style.zoom = Math.min(1, avail / w).toFixed(3);
+    }));
+  }
   function fit() {
     const s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
     root.style.setProperty('--s', s.toFixed(4));
+    root.classList.toggle('m', mobileMq.matches);
+    fitWidgets();
   }
   fit();
   window.addEventListener('resize', fit);
@@ -130,6 +143,9 @@ window.TL_ICONS={"globe": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2
   /* ---------- navigation ---------- */
   function enter(i) {
     const s = slides[i];
+    const fr = $('.frame', s); if (fr) fr.scrollTop = 0;
+    if (root.classList.contains('m')) $$('.loc-panel,.map-panel', s).forEach(p => p.classList.remove('collapsed'));
+    fitWidgets(s);
     $$('[data-count]', s).forEach(el => countUp(el));
     const h = hookFor(s);
     if (h) hooks[h](s);
@@ -247,6 +263,24 @@ window.TL_ICONS={"globe": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2
       case 'f': case 'F': fs(); break;
       case 'o': case 'O': ov.classList.contains('open') ? closeOv() : openOv(); break;
     }
+  });
+
+  /* ---------- dokunmatik: kaydırarak geçiş + mobil lokasyon paneli ---------- */
+  let tX = null, tY = 0, tT = 0;
+  document.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1 || e.target.closest('canvas,.stage3d,.tl-wrap,.ref-tabs,.loc-rail,.lightbox,.overview')) { tX = null; return; }
+    tX = e.touches[0].clientX; tY = e.touches[0].clientY; tT = Date.now();
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (tX === null || lb.classList.contains('open') || ov.classList.contains('open')) return;
+    const dx = e.changedTouches[0].clientX - tX, dy = e.changedTouches[0].clientY - tY;
+    tX = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6 && Date.now() - tT < 800) dx < 0 ? next() : prevS();
+  }, { passive: true });
+  document.addEventListener('click', e => {
+    if (!root.classList.contains('m')) return;
+    const h = e.target.closest('.loc-head, .map-panel > h2');
+    if (h) h.closest('.loc-panel,.map-panel').classList.toggle('collapsed');
   });
 
   /* ---------- cursor aura ---------- */
