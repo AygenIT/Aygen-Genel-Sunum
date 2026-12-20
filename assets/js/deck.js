@@ -96,7 +96,13 @@ window.TL_ICONS={"globe": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2
       }
       tabs.forEach((t, j) => t.onclick = () => { auto = false; show(j); });
       show(0);
-      every(() => { if (auto) show((k + 1) % tabs.length); }, 7000);
+      every(() => { if (auto && k < tabs.length - 1) show(k + 1); }, 7000);
+      /* ileri/geri tuşları önce sekmeleri gezer, son sekmeden sonra slayt değişir */
+      slide._step = dir => {
+        const j = k + dir;
+        if (j < 0 || j >= tabs.length) return false;
+        auto = false; show(j); return true;
+      };
     },
     donut(slide) {
       const C = 2 * Math.PI * 160, f = $('#donutF'), m = $('#donutM');
@@ -180,7 +186,8 @@ window.TL_ICONS={"globe": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2
       commit(i, prev);
     }
   }
-  const next = () => go(cur + 1), prevS = () => go(cur - 1);
+  const stepIn = d => { const s = slides[cur]; return !busy && typeof s._step === 'function' && s._step(d); };
+  const next = () => { if (!stepIn(1)) go(cur + 1); }, prevS = () => { if (!stepIn(-1)) go(cur - 1); };
   const idx = id => slides.findIndex(s => s.id === id);
   const locIdx = key => slides.findIndex(s => s.dataset.loc === key);
 

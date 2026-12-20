@@ -837,3 +837,9 @@ ul{padding:0;list-style:none}
 .hfs-grid .title{font-size:58px}
 .loc-photos img{object-position:center 40%}
 .ai-orb .core .ic{display:block;margin:0 auto}
+
+/* 2026-12-20: s5 çubuklar kaldırıldı · s7 lejant tarafları düzeltildi */
+.num-row{grid-template-columns:1fr auto;padding-top:14px;border-top:1px solid var(--line)}
+.num-row strong{font-size:40px}
+.donut-legend.f{left:auto;right:-20px;top:60px;bottom:auto}
+.donut-legend.m{right:auto;left:-30px;bottom:70px;top:auto}
