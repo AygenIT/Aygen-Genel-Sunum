@@ -9,7 +9,7 @@ window.TL_ICONS={"globe": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2
   const total = slides.length;
   const fmt = new Intl.NumberFormat('tr-TR');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur = 0, busy = false, timers = [];
+  let cur = 0, cameFrom = -1, busy = false, timers = [];
 
   /* ---------- scale + mobil mod ---------- */
   const mobileMq = window.matchMedia('(max-width: 900px), (max-height: 500px) and (orientation: landscape)');
@@ -73,7 +73,7 @@ window.TL_ICONS={"globe": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2
   const hooks = {
     timeline(slide) {
       const nodes = $$('.tl-node', slide), line = $('.tl-line span', slide), detail = $('#tlDetail');
-      let i = 0, auto = true;
+      let i = 0;
       function show(k) {
         i = k;
         nodes.forEach((n, j) => { n.classList.toggle('cur', j === k); n.classList.toggle('done', j < k); });
@@ -82,9 +82,14 @@ window.TL_ICONS={"globe": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2
         detail.innerHTML = '<div class="tl-big tl-anim">' + n.dataset.y.replace('–', '<br>–') + '</div><div class="tl-anim"><p class="eyebrow">' + pad(k + 1) + ' / ' + pad(nodes.length) + '</p><h3 style="margin-top:8px">' + n.dataset.t + '</h3><p>' + n.dataset.d + '</p></div><div class="tl-ic tl-anim"><span class="ic" style="width:1em;height:1em">' + (window.TL_ICONS[n.dataset.i] || '') + '</span></div>';
         if (n.dataset.y.length > 4) $('.tl-big', detail).style.fontSize = '74px';
       }
-      nodes.forEach((n, j) => n.onclick = () => { auto = false; show(j); });
-      show(0);
-      every(() => { if (auto && i < nodes.length - 1) show(i + 1); }, 2600);
+      nodes.forEach((n, j) => n.onclick = () => show(j));
+      show(cameFrom > cur ? nodes.length - 1 : 0);
+      /* zamanlayıcı yok: ileri/geri tuşları yılları tek tek gezer, sonra slayt değişir */
+      slide._step = dir => {
+        const j = i + dir;
+        if (j < 0 || j >= nodes.length) return false;
+        show(j); return true;
+      };
     },
     refs(slide) {
       const tabs = $$('.ref-tab', slide), panes = $$('.ref-pane', slide);
@@ -185,7 +190,7 @@ window.TL_ICONS={"globe": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2
   }
   function commit(i, prev, instant) {
     slides.forEach((s, j) => { s.classList.toggle('is-active', j === i); s.classList.toggle('is-before', j < i); });
-    cur = i;
+    cur = i; cameFrom = prev;
     updateTop();
     clearTimers();
     enter(i);

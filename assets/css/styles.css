@@ -189,10 +189,10 @@ ul{padding:0;list-style:none}
 .agenda-card{position:relative;display:flex;flex-direction:column;min-height:390px;padding:24px 22px;border:1px solid rgba(31,107,216,.14);border-radius:24px;background:rgba(255,255,255,.88);box-shadow:var(--shadow-soft);text-align:left;cursor:pointer;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
 .agenda-card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
 .agenda-card .no{color:rgba(31,107,216,.18);font-size:84px;font-weight:750;letter-spacing:-.06em;line-height:.9}
-.agenda-card h3{margin-top:auto;color:var(--strong);font-size:26px;letter-spacing:-.03em}
+.agenda-card h3{display:flex;align-items:flex-end;min-height:2.4em;line-height:1.2;margin-top:64px;color:var(--strong);font-size:26px;letter-spacing:-.03em}
 .agenda-card p{margin-top:10px;color:var(--muted);font-size:13.5px;line-height:1.55}
 .agenda-card .badge-ic{position:absolute;right:20px;top:22px}
-.agenda-card .go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:var(--blue);font-size:12.5px;font-weight:700}
+.agenda-card .go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:18px;color:var(--blue);font-size:12.5px;font-weight:700}
 .agenda-card.hl{color:#fff;background:linear-gradient(150deg,#06205f,#0f4fb8 70%,#2f82e6);border-color:transparent}
 .agenda-card.hl h3,.agenda-card.hl .go{color:#fff}
 .agenda-card.hl p{color:#cfe1ff}
@@ -425,9 +425,11 @@ ul{padding:0;list-style:none}
 .appr-row{display:grid;grid-template-columns:52px 1fr 40px;gap:16px;align-items:center;padding:20px 22px;border-left:4px solid var(--blue)}
 .appr-row:nth-child(2){border-left-color:var(--orange)}
 .appr-row:nth-child(3){border-left-color:var(--teal)}
+.appr-row:nth-child(4){border-left-color:var(--violet)}
 .appr-row .n{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800}
 .appr-row:nth-child(2) .n{background:var(--orange)}
 .appr-row:nth-child(3) .n{background:var(--teal)}
+.appr-row:nth-child(4) .n{background:var(--violet)}
 .appr-row h3{color:var(--strong);font-size:17px}
 .appr-row p{margin-top:5px;color:var(--muted);font-size:13px;line-height:1.5}
 .appr-row>.ic{font-size:26px;color:var(--navy)}

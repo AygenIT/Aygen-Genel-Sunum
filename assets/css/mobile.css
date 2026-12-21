@@ -66,9 +66,9 @@ html.m .agenda-card:last-child{grid-column:1/-1}
 html.m .agenda-card .no{font-size:42px}
 html.m .agenda-card .badge-ic{right:12px;top:12px;width:36px;height:36px;border-radius:11px}
 html.m .agenda-card .badge-ic .ic{font-size:17px}
-html.m .agenda-card h3{margin-top:10px;font-size:18px}
+html.m .agenda-card h3{margin-top:10px;min-height:0;font-size:18px}
 html.m .agenda-card p{font-size:12px}
-html.m .agenda-card .go{margin-top:10px;font-size:12px}
+html.m .agenda-card .go{margin-top:auto;padding-top:10px;font-size:12px}
 html.m .tag3d{position:static;display:inline-block;margin-top:6px;align-self:flex-start;font-size:9.5px}
 html.m .agenda-card.hl::after{width:180px;height:180px}
 
