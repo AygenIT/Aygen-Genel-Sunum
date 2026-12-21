@@ -62,7 +62,7 @@ window.TL_ICONS={"globe": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2
   $('#topTotal').textContent = pad(total);
   function updateTop() {
     const s = slides[cur];
-    topSection.textContent = s.dataset.chapter === 'Açılış' || s.dataset.chapter === 'Kapanış' ? s.dataset.title : s.dataset.chapter + ' · ' + s.dataset.title;
+    topSection.textContent = s.dataset.chapter === 'Açılış' || s.dataset.chapter === 'Kapanış' || s.dataset.chapter === s.dataset.title ? s.dataset.title : s.dataset.chapter + ' · ' + s.dataset.title;
     topProgress.style.width = ((cur + 1) / total * 100) + '%';
     topCur.textContent = pad(cur + 1);
     $('#prevBtn').disabled = cur === 0;
@@ -104,6 +104,32 @@ window.TL_ICONS={"globe": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2
         auto = false; show(j); return true;
       };
     },
+    /* 1955'ten bu yana → 1'den 72'ye sayaç → 72 yıllık tecrübe */
+    stamp(slide) {
+      const st = $('#stamp', slide), num = $('#stampNum', slide), END = 72, DUR = 2800;
+      let run = 0;
+      const put = v => { num.textContent = Math.max(1, Math.round(v)); st.style.setProperty('--n', v.toFixed(2)); };
+      function play() {
+        const id = ++run;
+        if (reduce) { put(END); return; }
+        put(0);
+        st.classList.remove('is-year', 'is-done'); st.classList.add('is-wait');
+        later(() => { if (id === run) { st.classList.remove('is-wait'); st.classList.add('is-year'); } }, 700);
+        later(() => {
+          if (id !== run) return;
+          st.classList.remove('is-year');
+          const t0 = performance.now();
+          (function tick(now) {
+            if (id !== run || slides[cur] !== slide) return;
+            const k = Math.min(1, Math.max(0, (now - t0) / DUR));
+            put(1 + (END - 1) * (1 - Math.pow(1 - k, 2.2)));
+            if (k < 1) requestAnimationFrame(tick); else st.classList.add('is-done');
+          })(t0);
+        }, 3300);
+      }
+      st.onclick = play;
+      play();
+    },
     donut(slide) {
       const C = 2 * Math.PI * 160, f = $('#donutF'), m = $('#donutM');
       f.style.strokeDasharray = '0 ' + C; m.style.strokeDasharray = '0 ' + C;
@@ -130,6 +156,7 @@ window.TL_ICONS={"globe": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2
   function hookFor(slide) {
     if (slide.querySelector('#timeline')) return 'timeline';
     if (slide.querySelector('#refTabs')) return 'refs';
+    if (slide.querySelector('#stamp')) return 'stamp';
     if (slide.querySelector('#donutF')) return 'donut';
     if (slide.querySelector('#aiGrid')) return 'ai';
     if (slide.querySelector('#ocrGrid')) return 'ocr';
@@ -156,14 +183,14 @@ window.TL_ICONS={"globe": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2
     const h = hookFor(s);
     if (h) hooks[h](s);
   }
-  function commit(i, prev) {
+  function commit(i, prev, instant) {
     slides.forEach((s, j) => { s.classList.toggle('is-active', j === i); s.classList.toggle('is-before', j < i); });
     cur = i;
     updateTop();
     clearTimers();
     enter(i);
     try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
-    window.dispatchEvent(new CustomEvent('deck:change', { detail: { index: i, prev, slide: slides[i], prevSlide: slides[prev] } }));
+    window.dispatchEvent(new CustomEvent('deck:change', { detail: { index: i, prev, instant: !!instant, slide: slides[i], prevSlide: slides[prev] } }));
   }
   const curtain = $('#curtain');
   function go(i, opts = {}) {
@@ -176,14 +203,14 @@ window.TL_ICONS={"globe": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2
       busy = true;
       $('#cNo').textContent = b.dataset.no === '00' ? 'AYGEN 2026' : b.dataset.no === '06' ? 'AYGEN 2026' : 'BÖLÜM ' + b.dataset.no;
       $('#cName').textContent = b.dataset.chapter;
-      $('#cSub').textContent = b.dataset.title;
+      $('#cSub').textContent = b.dataset.title === b.dataset.chapter ? '' : b.dataset.title;
       curtain.classList.toggle('back', i < prev);
       curtain.classList.remove('run'); void curtain.offsetWidth; curtain.classList.add('run');
       document.body.classList.add('no-anim');
       setTimeout(() => { commit(i, prev); requestAnimationFrame(() => document.body.classList.remove('no-anim')); }, 450);
       setTimeout(() => { curtain.classList.remove('run'); busy = false; }, 1100);
     } else {
-      commit(i, prev);
+      commit(i, prev, opts.instant);
     }
   }
   const stepIn = d => { const s = slides[cur]; return !busy && typeof s._step === 'function' && s._step(d); };
@@ -214,7 +241,7 @@ window.TL_ICONS={"globe": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2
   (function buildOv() {
     const groups = [];
     slides.forEach((s, i) => {
-      const ch = s.dataset.chapter === 'Kapanış' ? 'Güvence' : s.dataset.chapter;
+      const ch = s.dataset.chapter === 'Kapanış' ? 'Etik ve Güvence' : s.dataset.chapter;
       let g = groups.find(x => x.ch === ch);
       if (!g) { g = { ch, no: s.dataset.no, items: [] }; groups.push(g); }
       g.items.push({ i, t: s.dataset.title });
