@@ -109,7 +109,7 @@ window.TL_ICONS={"globe": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2
         auto = false; show(j); return true;
       };
     },
-    /* 1955'ten bu yana → 1'den 72'ye sayaç → 72 yıllık tecrübe */
+    /* iki daire birlikte: 1955'ten bu yana + 1'den 72'ye sayan tecrübe */
     stamp(slide) {
       const st = $('#stamp', slide), num = $('#stampNum', slide), END = 72, DUR = 2800;
       let run = 0;
@@ -118,11 +118,13 @@ window.TL_ICONS={"globe": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2
         const id = ++run;
         if (reduce) { put(END); return; }
         put(0);
-        st.classList.remove('is-year', 'is-done'); st.classList.add('is-wait');
-        later(() => { if (id === run) { st.classList.remove('is-wait'); st.classList.add('is-year'); } }, 700);
+        st.classList.remove('is-year', 'is-link', 'is-done'); st.classList.add('is-wait');
+        /* 1) 1955 dairesi gelir ve kalır  2) bağlantı çizilir  3) 72 dairesi gelir ve sayar */
+        later(() => { if (id === run) { st.classList.remove('is-wait'); st.classList.add('is-year'); } }, 500);
+        later(() => { if (id === run) st.classList.add('is-link'); }, 1700);
         later(() => {
           if (id !== run) return;
-          st.classList.remove('is-year');
+          st.classList.remove('is-year', 'is-link');
           const t0 = performance.now();
           (function tick(now) {
             if (id !== run || slides[cur] !== slide) return;
@@ -130,7 +132,7 @@ window.TL_ICONS={"globe": "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2
             put(1 + (END - 1) * (1 - Math.pow(1 - k, 2.2)));
             if (k < 1) requestAnimationFrame(tick); else st.classList.add('is-done');
           })(t0);
-        }, 3300);
+        }, 2200);
       }
       st.onclick = play;
       play();

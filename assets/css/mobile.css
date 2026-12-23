@@ -79,9 +79,13 @@ html.m .pillar h3{font-size:16.5px}
 html.m .pillar p{margin-top:4px;font-size:13px}
 html.m .about-photos{height:auto;margin:6px 0 0;display:grid;grid-template-columns:1.15fr 1fr;gap:10px}
 html.m .about-photos figure{position:relative;inset:auto!important;width:auto!important;height:190px!important;border-width:4px;border-radius:16px}
-html.m .about-photos .stamp{width:104px;height:104px;right:4px;top:-30px}
-html.m .stamp .st-face{gap:3px}html.m .stamp .st-face strong{font-size:28px}html.m .stamp .st-b strong{font-size:40px}
-html.m .stamp .st-face span{font-size:7.5px;letter-spacing:.08em}
+html.m .about-photos .stamp{position:relative;right:auto;top:auto;order:-1;grid-column:1/-1;width:auto;height:auto;display:flex;align-items:center;justify-content:center;padding:8px 0}
+html.m .stamp .st-disk{position:relative;inset:auto;gap:4px;width:124px;height:124px}
+html.m .stamp .st-y{order:-1}
+html.m .stamp .st-link{position:static;width:24px;height:3px;transform-origin:0 50%}
+html.m .stamp.is-wait .st-link,html.m .stamp.is-year:not(.is-link) .st-link{transform:scaleX(0)}
+html.m .stamp .st-disk strong{font-size:36px}html.m .stamp .st-n strong{font-size:50px}
+html.m .stamp .st-disk span{font-size:9px;letter-spacing:.08em}
 
 /* tarihçe */
 html.m .tl-wrap{margin-top:8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:6px}
